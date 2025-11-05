@@ -125,6 +125,18 @@ Add your project images here once assembly is complete:
 **Salah Ahmed**  
 Department of Marine Engineering, AASTMT  
 📧 salahahmedsa2801@gmail.com
+---
+
+## 📸 Project Images & 3D View
+
+| Components Overview | 3D Top View | Final Assembly |
+|----------------------|-------------|----------------|
+| ![Arduino + Modules](media/arduino_components.jpg) | ![Top View 3D](media/smartcar_topview_3d.jpg) | ![Final Car](media/smartcar_final_assembly.jpg) |
+
+> The images show the complete setup of the Smart Car including Arduino UNO, L298N motor driver, HC-05 Bluetooth module, ultrasonic sensor on servo, LCD display, and dual geared motors mounted on the chassis.
+
+---
+
 
 ---
 
