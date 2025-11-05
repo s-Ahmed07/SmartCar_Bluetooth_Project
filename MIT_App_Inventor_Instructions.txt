@@ -1,0 +1,35 @@
+MIT App Inventor - SmartCar Controller (step-by-step)
+
+1) Create project "SmartCarControl" at https://appinventor.mit.edu/
+2) Designer setup:
+   - Add BlueToothClient (under Connectivity) - non-visible component
+   - Add Buttons:
+       btnConnect, btnForward, btnBack, btnLeft, btnRight, btnStop,
+       btnLightToggle, btnHorn, btnHornChange, btnAutoToggle
+   - Add Slider: sldSpeed (Min=1 Max=4)
+   - Add Labels: lblStatus, lblTelemetry
+3) Blocks (pseudocode):
+   - btnConnect.Click:
+       call BluetoothClient1.Connect("HC-05")  // use Device List in companion
+   - btnForward.Click:
+       call BluetoothClient1.SendText("F")
+   - btnBack.Click:
+       call BluetoothClient1.SendText("B")
+   - btnLeft.Click: Send "L"
+   - btnRight.Click: Send "R"
+   - btnStop.Click: Send "S"
+   - btnLightToggle.Click: Send "W" or "w" (toggle state)
+   - btnHorn.Click: Send "H"
+   - btnHornChange.Click: Send "K"
+   - sldSpeed.PositionChanged:
+       if position = 1 send "1", =2 send "2", =3 send "3", =4 send "4"
+   - btnAutoToggle.Click:
+       toggle a variable isAuto; if isAuto send "A" else send "M"
+
+4) Telemetry receiving (optional):
+   - when BluetoothClient1.BytesAvailableToReceive > 0:
+       set txt = BluetoothClient1.ReceiveText(...)
+       // parse strings like: <spd=75,dist=30,batt=11.80,mode=AUTO>
+       set lblTelemetry.Text = txt
+
+5) Test with AI Companion or build APK.
